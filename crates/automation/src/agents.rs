@@ -57,7 +57,7 @@ pub fn settings_dir() -> Option<PathBuf> {
 }
 
 /// The folder eframe's `storage_dir("MaterialCraft")` names, found without eframe: the roaming
-/// application data folder's `MaterialCraft\data` on Windows, `Library/Application Support/MaterialCraft`
+/// application data folder's `MaterialCraft\data` on Windows, `Library/Application Support/ZankaMaterial`
 /// on macOS and the XDG data folder's `materialcraft` elsewhere.
 pub fn stable_settings_dir() -> Option<PathBuf> {
     let data = dirs::data_dir()?;

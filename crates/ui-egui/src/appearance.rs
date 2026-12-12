@@ -19,14 +19,14 @@ fn theme(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
 }
 
-/// MaterialCraft's own metrics: 0.4.1's library tile pictures (68) in every density; the bars, headers, menu rows
+/// ZankaMaterial's own metrics: 0.4.1's library tile pictures (68) in every density; the bars, headers, menu rows
 /// and dialogs keep the suite's sizes, as in PhotoCraft. Built once, so the root keeps one identity for the token cache.
 fn app_sizes() -> &'static Arc<AppSizes> {
     static SIZES: LazyLock<Arc<AppSizes>> = LazyLock::new(|| Arc::new(AppSizes::parse_or_default(include_bytes!("sizes.json"))));
     &SIZES
 }
 
-/// What MaterialCraft shows where the suite has chosen nothing: the ArtCraft theme in both slots, dark, compact.
+/// What ZankaMaterial shows where the suite has chosen nothing: the ArtCraft theme in both slots, dark, compact.
 pub(crate) fn app_defaults() -> AppDefaults {
     AppDefaults {
         theme: ThemePair::same(theme(ARTCRAFT)),
@@ -128,7 +128,7 @@ mod light_tests {
     }
 }
 
-/// Guards the suite look (review on #347): MaterialCraft takes the suite's default theme and bar, header and menu
+/// Guards the suite look (review on #347): ZankaMaterial takes the suite's default theme and bar, header and menu
 /// sizes as PhotoCraft does, and lays its own teal over it, which the suite theme does not carry.
 #[cfg(test)]
 mod suite_look_tests {

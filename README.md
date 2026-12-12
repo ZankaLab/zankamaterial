@@ -1,3 +1,13 @@
+# ZankaMaterial
+
+**ZankaMaterial** is part of **ZankaStudios** (Substance Designer-style). It is a fork of [MaterialCraft](https://github.com/storytold/materialcraft) by the ArtCraft Team (MIT OR Apache-2.0) with its own name, icon and branding; ZankaStudios is not affiliated with ArtCraft. See [NOTICE](NOTICE).
+
+Build: `cargo build --release -p materialcraft` (the program is `zankamaterial.exe`). Upstream updates: `git fetch upstream && git merge upstream/main`.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>

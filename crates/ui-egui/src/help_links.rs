@@ -8,7 +8,6 @@ pub(crate) const HELP_LINKS: &[(&str, &str)] = &[
     ("ui.help.docs", "https://craft.wiki/apps/materialcraft/overview/"),
     ("ui.help.automation", "https://github.com/storytold/materialcraft/blob/main/docs/control-protocol.md"),
     ("ui.help.troubleshooting", "https://craft.wiki/apps/materialcraft/troubleshooting/"),
-    ("ui.help.discord", "https://discord.gg/artcraft"),
     ("ui.help.bug", "https://github.com/storytold/materialcraft/issues/new"),
     ("ui.help.feedback", "https://getartcraft.com/support"),
     ("ui.help.apps", "https://getartcraft.com/apps"),
@@ -29,7 +28,7 @@ mod tests {
     fn every_link_is_an_https_page_of_artcraft_or_this_repository() {
         for (id, url) in HELP_LINKS {
             let host = url.strip_prefix("https://").and_then(|rest| rest.split('/').next()).unwrap_or_default();
-            assert!(["getartcraft.com", "craft.wiki", "github.com", "discord.gg"].contains(&host), "{id}: {url}");
+            assert!(["getartcraft.com", "craft.wiki", "github.com"].contains(&host), "{id}: {url}");
             assert!(!url.contains("github.com") || url.contains("/storytold/materialcraft"), "{id}: {url}");
         }
         assert_eq!(url("ui.help.docs"), Some("https://craft.wiki/apps/materialcraft/overview/"));

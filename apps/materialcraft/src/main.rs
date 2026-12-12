@@ -1,4 +1,4 @@
-//! MaterialCraft desktop app
+//! ZankaMaterial desktop app
 //! Usage: `materialcraft [package.sbs] [--control <port>] [--empty] [--version]`
 //!
 //! A Nightly build self-isolates into `craft_nightly::canonical_profile_root("materialcraft")`
@@ -41,12 +41,12 @@ fn version() -> String {
     let short = BUILD_SHA.get(..7).unwrap_or(BUILD_SHA);
     // A Nightly answers with its exact feed identity and channel, as the Launcher expects.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 {
-        return format!("MaterialCraft {}", build_flavor::version(build_flavor::COMPILED, BUILT_VERSION));
+        return format!("ZankaMaterial {}", build_flavor::version(build_flavor::COMPILED, BUILT_VERSION));
     }
     match (short.is_empty(), date.is_empty()) {
-        (true, true) => format!("MaterialCraft {BUILT_VERSION}"),
-        (true, false) => format!("MaterialCraft {BUILT_VERSION} ({date})"),
-        _ => format!("MaterialCraft {BUILT_VERSION} ({short} {date})"),
+        (true, true) => format!("ZankaMaterial {BUILT_VERSION}"),
+        (true, false) => format!("ZankaMaterial {BUILT_VERSION} ({date})"),
+        _ => format!("ZankaMaterial {BUILT_VERSION} ({short} {date})"),
     }
 }
 
@@ -93,7 +93,7 @@ fn parse_args(argv: &[std::ffi::OsString]) -> Result<Option<Args>, String> {
         }
     }
     if launch_profile::current().is_nightly() && args.control.is_some() {
-        return Err("MaterialCraft Nightly does not open the automation control server".into());
+        return Err("ZankaMaterial Nightly does not open the automation control server".into());
     }
     Ok(Some(args))
 }
@@ -134,18 +134,18 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 }
 
 fn report_launch_profile_error(error: &str) {
-    eprintln!("MaterialCraft launch profile: {error}");
+    eprintln!("ZankaMaterial launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(error) = initialize_nightly_process_identity() {
-            eprintln!("MaterialCraft launch profile: {error}");
+            eprintln!("ZankaMaterial launch profile: {error}");
             return;
         }
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         let _ = rfd::MessageDialog::new()
-            .set_title("MaterialCraft Nightly")
+            .set_title("ZankaMaterial Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -231,7 +231,7 @@ fn settings_location() -> craft_settings::Location {
         .map_or(Location::Auto, |dir| Location::Dir(std::path::PathBuf::from(dir).join("settings")))
 }
 
-/// Agents in the open window: while agents may use MaterialCraft (with the suite's `AI-MCP` flag the
+/// Agents in the open window: while agents may use ZankaMaterial (with the suite's `AI-MCP` flag the
 /// ArtCraft Launcher's switch, Settings › AI agents; without it Edit › Preferences › AI Agents › Let AI agents use this window),
 /// the agent link serves the control channel for `materialcraft-cli mcp` and publishes
 /// `agent-connection.json` in the settings folder `dir` (`materialcraft_ui_egui::agents`), with the
@@ -249,7 +249,7 @@ fn agents(ctx: &egui::Context, dir: Option<std::path::PathBuf>, control: Option<
     let save_dir = dir.clone();
     let save: materialcraft_ui_egui::agents::SaveFn = Box::new(move |settings| match &save_dir {
         Some(dir) => write_settings(dir, settings),
-        None => Err("MaterialCraft has no settings folder, so the agent settings can't be saved".into()),
+        None => Err("ZankaMaterial has no settings folder, so the agent settings can't be saved".into()),
     });
     let agents = materialcraft_ui_egui::agents::Agents::new(dir, version(), switch, settings, save);
     match control {
@@ -352,9 +352,9 @@ fn main() {
             }
             if previous_nightly_unclean || session_health_warning {
                 let message = if previous_nightly_unclean {
-                    "The previous MaterialCraft Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
+                    "The previous ZankaMaterial Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
                 } else {
-                    "MaterialCraft Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable."
+                    "ZankaMaterial Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable."
                 };
                 app.toast(message, false);
                 exit_notice.store(previous_nightly_unclean, std::sync::atomic::Ordering::Relaxed);

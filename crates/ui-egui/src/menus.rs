@@ -61,7 +61,7 @@ pub(crate) const EXPLORER_IMPORT: &[Row] =
     &[sub(PACKAGE, "Import", "Bitmap", "file.importBitmap", None), sub(PACKAGE, "Import", "Vector graphics", "file.importVector", None)];
 pub(crate) const EXPLORER_RESOURCE: &[Row] = &[it(RESOURCE, "Add to graph", "graph.resource.add", None)];
 
-/// Linking keeps a resource outside the package; MaterialCraft only embeds resources so far
+/// Linking keeps a resource outside the package; ZankaMaterial only embeds resources so far
 pub(crate) const EXPLORER_LINK: &[Row] =
     &[sub(PACKAGE, "Link", "Bitmap", EXPLORER_UNAVAILABLE, None), sub(PACKAGE, "Link", "Vector graphics", EXPLORER_UNAVAILABLE, None)];
 pub(crate) const EXPLORER_SEND_TO: &[Row] = &[sub(PACKAGE, "Send to", "TextureCraft", "file.sendToTextureCraft", None)];
@@ -73,7 +73,7 @@ pub(crate) const EXPLORER_OPEN_DEPENDENCIES: &str = "ui.explorer.openDependencie
 pub(crate) const EXPLORER_VIEW_OUTPUTS: &str = "ui.explorer.viewOutputs";
 pub(crate) const EXPLORER_EXPORT_OUTPUTS: &str = "ui.explorer.exportOutputs";
 pub(crate) const EXPLORER_EXPORT_MATERIAL: &str = "ui.explorer.exportMaterial";
-/// The command of an Explorer row MaterialCraft does not offer yet: shown, never enabled
+/// The command of an Explorer row ZankaMaterial does not offer yet: shown, never enabled
 pub(crate) const EXPLORER_UNAVAILABLE: &str = "ui.explorer.unavailable";
 const PACKAGE_PARTS: &[&[Row]] = &[
     EXPLORER_NEW,
@@ -197,7 +197,6 @@ pub const CATALOG: &[Row] = &[
     it("Help", "Automation documentation...", "ui.help.automation", None),
     it("Help", "Shortcuts list...", "ui.help.shortcuts", None),
     sep("Help"),
-    it("Help", "Community (Discord)...", "ui.help.discord", None),
     it("Help", "Report a bug...", "ui.help.bug", None),
     #[cfg(not(target_arch = "wasm32"))]
     it("Help", "Export log...", "ui.help.exportLog", None),
@@ -212,7 +211,7 @@ pub const CATALOG: &[Row] = &[
     sep("Help"),
     #[cfg(not(target_arch = "wasm32"))]
     it("Help", "Check for updates...", "ui.help.checkForUpdates", None),
-    it("Help", "About MaterialCraft...", "ui.about", None),
+    it("Help", "About ZankaMaterial...", "ui.about", None),
 ];
 
 fn is_ui(id: &str) -> bool {

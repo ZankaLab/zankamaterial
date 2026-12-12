@@ -4,8 +4,13 @@ description = "MaterialCraft: an open-source node-based procedural material desi
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "materialcraft"
+default-run = "zankamaterial"
 build = "build.rs"
+
+# The crate keeps its upstream name for simple merges; the program is zankamaterial.exe.
+[[bin]]
+name = "zankamaterial"
+path = "src/main.rs"
 
 [lints]
 workspace = true

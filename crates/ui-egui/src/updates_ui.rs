@@ -150,7 +150,7 @@ pub(crate) fn scripted_status(app: &mut MaterialCraftApp, status: &str, version:
         let release = craft_update::Release {
             tag: format!("v{version}"),
             version: craft_update::parse_version(version),
-            name: format!("MaterialCraft {version}"),
+            name: format!("ZankaMaterial {version}"),
             html_url: format!("https://github.com/storytold/materialcraft/releases/tag/v{version}"),
             ..Default::default()
         };

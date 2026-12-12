@@ -67,7 +67,6 @@ fn about(app: &mut MaterialCraftApp, ui: &mut Ui) {
     };
     let mut links = vec![
         AboutLink::new("getartcraft.com/apps/materialcraft", "https://getartcraft.com/apps/materialcraft"),
-        AboutLink::new("discord.gg/artcraft", "https://discord.gg/artcraft"),
     ];
     if nightly {
         // Opens only after a click. No diagnostics, paths or documents are sent automatically.
@@ -98,7 +97,7 @@ pub fn console(app: &mut MaterialCraftApp, ui: &mut Ui) {
     let (failed, placeholders) = app.session.cook_failures();
     lines.extend(failed.into_iter().map(|(id, error)| (EventLevel::Error, format!("node {}: {error}", id.0))));
     if placeholders > 0 {
-        let text = format!("{placeholders} {}", tr("placeholder node(s) stand in for nodes MaterialCraft doesn't have yet (see the warnings above)"));
+        let text = format!("{placeholders} {}", tr("placeholder node(s) stand in for nodes ZankaMaterial doesn't have yet (see the warnings above)"));
         lines.push((EventLevel::Warning, text));
     }
 
@@ -144,18 +143,18 @@ pub fn history(app: &mut MaterialCraftApp, ui: &mut Ui) {
 pub const OPEN_EXTS: &[&str] = &["sbs", "mcraft", "mcmat"];
 
 pub(crate) fn package_filters(open: bool, archive: bool) -> Vec<(&'static str, &'static [&'static str])> {
-    let mut filters: Vec<(&str, &[&str])> = vec![("SBS XML Package (*.sbs)", &["sbs"]), ("MaterialCraft Project (*.mcraft)", &["mcraft"])];
+    let mut filters: Vec<(&str, &[&str])> = vec![("SBS XML Package (*.sbs)", &["sbs"]), ("ZankaMaterial Project (*.mcraft)", &["mcraft"])];
     if archive {
         filters.reverse();
     }
     if open {
-        filters.push(("MaterialCraft Material (*.mcmat)", &["mcmat"]));
+        filters.push(("ZankaMaterial Material (*.mcmat)", &["mcmat"]));
         filters.insert(0, ("All formats (*.sbs *.mcraft *.mcmat)", OPEN_EXTS));
     }
     filters
 }
 
-/// The pick for opening a package, or for saving one as `archive` (a MaterialCraft Project) or SBS, whose typed name
+/// The pick for opening a package, or for saving one as `archive` (a ZankaMaterial Project) or SBS, whose typed name
 /// gets that format's extension
 pub(crate) fn package_dialog(open: bool, archive: bool) -> PickRequest {
     let request = if open { PickRequest::open("document") } else { PickRequest::save("document").suggested_extension(if archive { "mcraft" } else { "sbs" }) };
@@ -196,7 +195,7 @@ pub(crate) fn import_resource_into(app: &mut MaterialCraftApp, vector: bool, fol
     crate::native_dialogs::ask(app, resource_dialog(vector), then);
 }
 
-/// After a package opened with warnings (an SBS file using nodes MaterialCraft lacks, say), bring the Console forward
+/// After a package opened with warnings (an SBS file using nodes ZankaMaterial lacks, say), bring the Console forward
 pub fn after_open(app: &mut MaterialCraftApp) {
     let warning_count = app.session.load_warnings.len();
     if warning_count > 0 {
